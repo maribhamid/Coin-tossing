@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin</title>
+</head>
+<style>
+    body{
+        background: #000;
+        color: black;
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        justify-content: center;
+    }
+    .body{
+        background: lightblue;
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 500px;
+        border-radius: 20px;
+    }
+    button{
+        width: 100px;
+        height: 100px;
+        border-radius: 50px;
+        border: none;
+        background: #000;
+        color: aliceblue;
+        font-size: 20px;
+        margin: 5px 10px;
+        transition: 0.5s;
+    }
+    button:hover{
+        background: lightblue;
+        color: #000;
+        border:solid;
+        cursor: pointer;
+        font-weight: 900;
+    }
+    p{
+        font-weight:500;
+        font-size: 20px;
+    }
+
+</style>
+<body>
+    <div class="body">
+    <h1>Too the coin</h1>
+    <div class="select">
+        <button onclick="toss('Heads')">HEADS</button>
+        <button onclick="toss('Tails')">TAILS</button>
+    </div>
+    <div class="result">
+        <p class="resultDisplay"></p>
+    </div>
+    </div>
+</body>
+<script>
+    let userInput="";
+    let comInput='';
+    let result="";
+    let score={
+        wins:0,
+        losses:0
+    }
+
+    function selection(){
+        let num=Math.random();
+        if (num>0 && num<1/2){comInput="Heads"}
+        else{comInput="Tails"}
+    }
+
+    function toss(userInput){
+        selection();
+        if(userInput===comInput){result="You Win"}
+        else{result="You Loose"}
+        displayResult();
+    }
+
+    function displayResult(){
+        if (result==="You Win"){
+            score.wins+=1;
+        }
+        else{score.losses+=1}
+        document.querySelector('.resultDisplay').innerHTML=`${result}, It's ${comInput}. Wins=${score.wins} Losses=${score.losses}`;
+    }
+
+    
+</script>
+</html>
